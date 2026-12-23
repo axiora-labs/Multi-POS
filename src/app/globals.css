@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family:'Inter'; font-style:normal; font-weight:400; font-display:swap; src:url('/fonts/inter-400-latin.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap; src:url('/fonts/inter-500-latin.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:600; font-display:swap; src:url('/fonts/inter-600-latin.woff2') format('woff2'); }
+@font-face { font-family:'Inter'; font-style:normal; font-weight:700; font-display:swap; src:url('/fonts/inter-700-latin.woff2') format('woff2'); }
+@font-face { font-family:'Noto Sans Sinhala'; font-style:normal; font-weight:400 700; font-display:swap; src:url('/fonts/NotoSansSinhala-Regular.ttf') format('truetype'); }
+@font-face { font-family:'Noto Sans Tamil'; font-style:normal; font-weight:400 700; font-display:swap; src:url('/fonts/NotoSansTamil-Regular.ttf') format('truetype'); }
+
+:root{
+  --ink:#1D1D1F; --ink2:#424245; --paper:#FFFFFF; --soft:#F5F5F7;
+  --blue:#0071E3; --teal:#34C759; --amber:#FF9F0A; --rose:#FF3B30;
+  --line:#E5E5EA; --muted:#6E6E73;
+}
+*{box-sizing:border-box}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,'Noto Sans Sinhala','Noto Sans Tamil',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#D6E9FF;color:#001B3D}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(0,113,227,.28);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@layer components{
+  .card{@apply rounded-[22px] border border-line bg-white shadow-soft}
+  .card-soft{@apply rounded-[22px] border border-line bg-soft}
+  .btn{@apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold tracking-[-.01em] transition duration-200 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-40}
+  .btn-primary{@apply btn bg-ink text-white hover:bg-black}
+  .btn-blue{@apply btn bg-blue text-white hover:bg-[#0077ED]}
+  .btn-soft{@apply btn border border-line bg-white text-ink hover:bg-soft}
+  .btn-ghost{@apply btn text-ink hover:bg-soft}
+  .btn-danger{@apply btn bg-rose text-white hover:bg-[#E0342A]}
+  .btn-sm{@apply min-h-9 rounded-full px-3.5 py-2 text-xs}
+  .input{@apply min-h-11 w-full rounded-[14px] border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-blue focus:outline-none focus:ring-4 focus:ring-blue/10}
+  .select{@apply input appearance-none pr-9}
+  .label{@apply mb-1.5 block text-[11px] font-semibold text-muted}
+  .label-normal{@apply mb-1.5 block text-xs font-medium text-ink2}
+  .pill{@apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-[11px] font-medium text-muted}
+  .pill-blue{@apply pill border-blue/15 bg-blue/[.06] text-blue}
+  .pill-teal{@apply pill border-teal/20 bg-teal/[.08] text-[#248A3D]}
+  .pill-amber{@apply pill border-amber/25 bg-amber/[.10] text-[#B26A00]}
+  .pill-rose{@apply pill border-rose/20 bg-rose/[.06] text-rose}
+  .kicker{@apply text-[10px] font-semibold uppercase tracking-[.12em] text-muted}
+  .h1{@apply text-[28px] font-semibold leading-[1.05] tracking-[-.045em] sm:text-[34px]}
+  .h2{@apply text-xl font-semibold tracking-[-.03em] sm:text-2xl}
+  .h3{@apply text-sm font-semibold tracking-[-.01em]}
+  .muted{@apply text-muted}
+  .table-wrap{@apply w-full overflow-x-auto}
+  .table{@apply w-full border-collapse text-left text-sm}
+  .table th{@apply whitespace-nowrap border-b border-line px-3 py-3 text-[10px] font-semibold uppercase tracking-[.06em] text-muted}
+  .table td{@apply border-b border-line/70 px-3 py-3 align-middle}
+  .table tr:last-child td{@apply border-b-0}
+  .stat{@apply card p-5}
+  .section-head{@apply mb-4 flex items-end justify-between gap-4}
+  .empty{@apply rounded-[22px] border border-dashed border-[#D2D2D7] bg-soft/60 p-8 text-center}
+  .divider{@apply border-t border-line}
+  .safe-bottom{padding-bottom:max(env(safe-area-inset-bottom),0px)}
+  .glass{@apply bg-white/80 backdrop-blur-xl}
+  .hairline{box-shadow:inset 0 -1px 0 var(--line)}
+}
+
+.select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%236E6E73' stroke-linecap='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
+
+.scroll-thin::-webkit-scrollbar{width:6px;height:6px}
+.scroll-thin::-webkit-scrollbar-thumb{background:#D2D2D7;border-radius:99px}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+
+.animate-in{animation:fadeUp .45s cubic-bezier(.22,1,.36,1) both}
+.animate-in-delay{animation:fadeUp .55s .08s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.app-main{padding-left:0}
+@media (min-width:1024px){.app-main{padding-left:236px}}
+[data-sidebar='hidden'] .app-sidebar{display:none}
+[data-sidebar='hidden'] .app-main{padding-left:0}
+
+@media (max-width:640px){
+  .table{min-width:560px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+}
+
+@media print{
+  .no-print,.app-sidebar,.app-mobile-nav,.app-topbar{display:none!important}
+  body{background:#fff}
+  .print-page{box-shadow:none!important;border:0!important;margin:0!important;max-width:none!important}
+  @page{size:80mm auto;margin:4mm}
+}

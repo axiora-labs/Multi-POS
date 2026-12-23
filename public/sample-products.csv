@@ -1,0 +1,19 @@
+name,category,unit,cost_price,price,tax_rate,reorder_level,opening_stock,sku,barcode,kind,track_stock
+Milk 1L,Groceries,bottle,380,450,0,5,0,MLK-1L,,product,yes
+Yoghurt Cup,Groceries,pcs,70,100,0,10,0,YOG-01,,product,yes
+Bread Loaf,Groceries,loaf,140,180,0,5,20,BRD-01,,product,yes
+Eggs (10 pack),Groceries,pack,420,500,0,5,15,EGG-10,,product,yes
+Rice 5kg,Groceries,bag,1350,1600,0,5,25,RIC-5K,,product,yes
+Sugar 1kg,Groceries,kg,260,310,0,10,30,SUG-1K,,product,yes
+Dhal 1kg,Groceries,kg,330,400,0,10,20,DHL-1K,,product,yes
+Tea Leaves 400g,Groceries,pack,780,950,0,5,12,TEA-400,,product,yes
+Coconut Oil 750ml,Groceries,bottle,720,850,0,5,10,COC-750,,product,yes
+Butter 200g,Groceries,pcs,690,820,0,5,0,BTR-200,,product,yes
+Cheese Slices,Groceries,pack,850,1000,0,5,0,CHS-01,,product,yes
+Biscuits Cream Cracker,Snacks,pack,210,260,0,10,40,BIS-CC,,product,yes
+Soft Drink 1.5L,Drinks,bottle,330,400,0,10,24,SDK-15,,product,yes
+Mineral Water 1L,Drinks,bottle,90,120,0,20,48,WTR-1L,,product,yes
+Paracetamol 500mg,Pharmacy,strip,25,40,0,20,0,PCM-500,,product,yes
+Soap Bar,Household,pcs,120,160,0,10,30,SOP-01,,product,yes
+Washing Powder 1kg,Household,pack,560,680,0,5,10,WSH-1K,,product,yes
+Home Delivery,Services,pcs,0,250,0,0,0,DLV,,service,no

@@ -1,0 +1,3 @@
+name,role,phone,email,joined_at,hourly_rate,monthly_salary,commission_rate,leave_allowance,address,active
+Kamal Perera,cashier,077 123 4567,kamal@example.com,2026-01-15,350,0,0,14,Colombo,yes
+Nimali Silva,manager,071 234 5678,nimali@example.com,2025-06-01,0,85000,2,14,Kandy,yes

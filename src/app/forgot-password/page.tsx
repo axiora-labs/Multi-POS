@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import { requestPasswordReset } from '@/app/actions';
+export default async function ForgotPage({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
+  const sp = await searchParams;
+  return <div className="flex min-h-dvh items-center justify-center bg-paper px-4"><div className="w-full max-w-md"><Link href="/login" className="text-xs font-semibold text-muted">← Back to sign in</Link><div className="kicker mt-8">Account recovery</div><h1 className="mt-2 text-3xl font-semibold tracking-[-.04em]">Reset your password.</h1><p className="mt-2 text-sm text-muted">We will email a secure link. It expires after one hour.</p>{sp.error?<div className="mt-4 rounded-xl border border-rose/20 bg-rose/5 px-4 py-3 text-sm text-rose">{sp.error}</div>:null}{sp.message?<div className="mt-4 rounded-xl border border-teal/20 bg-teal/5 px-4 py-3 text-sm text-teal">{sp.message}</div>:null}<form action={requestPasswordReset} className="card mt-5 space-y-3 p-5"><div><label className="label">Email</label><input name="email" type="email" className="input" required /></div><button className="btn-primary w-full">Send reset link</button></form></div></div>;
+}
